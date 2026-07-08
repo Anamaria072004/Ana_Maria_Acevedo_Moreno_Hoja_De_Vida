@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana María Acevedo Moreno — Hoja de Vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12211f;
+    --ink-soft:#1c332f;
+    --paper:#f6f3ea;
+    --paper-dim:#ece7d8;
+    --amber:#c98a2c;
+    --amber-soft:#e7b463;
+    --line: rgba(18,33,31,0.15);
+    --line-dark: rgba(246,243,234,0.16);
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  .wrap{max-width:900px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- HEADER ---------- */
+  header.hero{
+    background:var(--ink);
+    color:var(--paper);
+    padding:72px 0 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;
+    top:-40%; right:-10%;
+    width:520px; height:520px;
+    background:radial-gradient(circle, rgba(201,138,44,0.25), transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber-soft);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber-soft); box-shadow:0 0 0 3px rgba(231,180,99,0.2);}
+  h1.name{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(38px, 6vw, 64px);
+    margin:0 0 8px;
+    letter-spacing:-0.01em;
+  }
+  .role{
+    font-size:18px;
+    color:var(--paper-dim);
+    max-width:560px;
+    margin:0 0 28px;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:10px;
+    font-family:var(--mono);
+    font-size:13px;
+  }
+  .contact-row span{
+    border:1px solid var(--line-dark);
+    padding:7px 12px;
+    border-radius:999px;
+    color:var(--paper-dim);
+    white-space:nowrap;
+  }
+  .contact-row a{text-decoration:none; color:inherit;}
+  .contact-row span:hover{border-color:var(--amber-soft); color:var(--paper);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:52px 0;}
+  section + section{border-top:1px solid var(--line);}
+
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:28px;
+  }
+  .section-head .tag{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--amber);
+    background:rgba(201,138,44,0.1);
+    border:1px solid rgba(201,138,44,0.35);
+    padding:4px 9px;
+    border-radius:5px;
+    white-space:nowrap;
+  }
+
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:26px;
+    margin:0;
+  }
+
+  .profile-text{
+    font-size:17px;
+    max-width:66ch;
+    color:var(--ink-soft);
+  }
+
+  .badge-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px;}
+  .badge{
+    font-family:var(--mono);
+    font-size:12.5px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:6px 11px;
+    border-radius:5px;
+  }
+
+  /* ---------- COMMIT LOG STYLE (education / experience) ---------- */
+  .log{border-left:2px solid var(--line); margin-left:6px;}
+  .commit{position:relative; padding:0 0 34px 28px;}
+  .commit:last-child{padding-bottom:0;}
+  .commit::before{
+    content:"";
+    position:absolute; left:-7px; top:4px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--amber);
+  }
+  .commit-meta{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--amber);
+    margin-bottom:4px;
+    display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .commit-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:19px;
+    margin:0 0 4px;
+  }
+  .commit-org{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .commit-desc{font-size:15px; color:var(--ink-soft);}
+  .commit-desc ul{margin:8px 0 0; padding-left:18px;}
+  .commit-desc li{margin-bottom:5px;}
+
+  /* ---------- PROJECT CARDS ---------- */
+  .projects{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:700px){.projects{grid-template-columns:1fr;}}
+  .project-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px;
+    position:relative;
+  }
+  .project-card::before{
+    content:"◈";
+    color:var(--amber);
+    font-size:14px;
+    display:block;
+    margin-bottom:10px;
+  }
+  .project-card h3{
+    font-family:var(--display);
+    font-size:19px;
+    margin:0 0 8px;
+  }
+  .project-card p, .project-card li{font-size:14.5px; color:var(--ink-soft);}
+  .project-card ul{margin:8px 0 12px; padding-left:18px;}
+  .stack{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+  .stack span{
+    font-family:var(--mono);
+    font-size:11.5px;
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    padding:3px 8px;
+    border-radius:4px;
+    color:var(--ink);
+  }
+
+  /* ---------- AWARD STRIP ---------- */
+  .award{
+    display:flex; align-items:center; gap:18px;
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:12px;
+    padding:22px 26px;
+  }
+  .award .medal{font-size:28px;}
+  .award .txt strong{display:block; font-family:var(--display); font-size:17px; margin-bottom:2px;}
+  .award .txt span{font-size:14px; color:var(--paper-dim);}
+
+  /* ---------- REFERENCES ---------- */
+  .refs{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:700px){.refs{grid-template-columns:1fr;}}
+  .ref-card{border:1px solid var(--line); border-radius:10px; padding:18px 20px;}
+  .ref-card h4{margin:0 0 4px; font-family:var(--display); font-size:16px;}
+  .ref-card span{font-size:13.5px; color:var(--ink-soft); display:block;}
+  .ref-card .rel{font-family:var(--mono); font-size:11.5px; color:var(--amber); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px; display:block;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--paper-dim);
+    text-align:center;
+    padding:36px 0;
+    font-family:var(--mono);
+    font-size:12.5px;
+  }
+  footer a{color:var(--amber-soft); text-decoration:none;}
+
+  .print-btn{
+    font-family:var(--mono);
+    font-size:12.5px;
+    background:var(--amber);
+    color:var(--ink);
+    border:none;
+    padding:9px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    margin-top:24px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .15s ease;
+  }
+  .print-btn:hover{transform:translateY(-1px);}
+
+  @media print{
+    .print-btn{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .print-btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Duitama, Boyacá · Colombia</div>
+    <h1 class="name">Ana María Acevedo Moreno</h1>
+    <p class="role">Tecnóloga en Análisis y Desarrollo de Software (SENA) · Estudiante de Ingeniería de Sistemas (UNAD) — séptimo semestre. Orientación al servicio y aprendizaje técnico continuo.</p>
+    <div class="contact-row">
+      <span><a href="mailto:ana.acevedo2004@gmail.com">ana.acevedo2004@gmail.com</a></span>
+      <span><a href="tel:+573204967535">+57 320 496 7535</a></span>
+      <span>Duitama, Boyacá</span>
+      <span>Licencia de conducción C1</span>
+    </div>
+    <button class="print-btn" onclick="window.print()"> Guardar como PDF</button>
+  </div>
+</header>
+
+<section id="perfil">
+  <div class="wrap">
+    <div class="section-head"><span class="tag">01</span><h2>Perfil profesional</h2></div>
+    <p class="profile-text">
+      Persona con amplio sentido de pertenencia, proactiva y con orientación al servicio. Mantengo excelentes relaciones interpersonales con el cliente interno y externo, además de una alta disposición al aprendizaje continuo. He cursado y aprobado el séptimo semestre de Ingeniería de Sistemas en la Universidad Nacional Abierta y a Distancia (UNAD) y actualmente curso el programa de Análisis y Desarrollo de Software en el SENA. Obtuve reconocimiento en las competencias regionales WorldSkills Boyacá 2025.
+    </p>
+    <div class="badge-row">
+      <span class="badge">Java · Spring Boot</span>
+      <span class="badge">HTML · CSS · JavaScript</span>
+      <span class="badge">Angular · TypeScript</span>
+      <span class="badge">NestJS</span>
+      <span class="badge">MySQL · PostgreSQL</span>
+      <span class="badge">MongoDB · Oracle APEX</span>
+      <span class="badge">Git · GitHub</span>
+      <span class="badge">Docker · TypeORM</span>
+      <span class="badge">APIs REST · Swagger</span>
+    </div>
+  </div>
+</section>
+
+<section id="formacion">
+  <div class="wrap">
+    <div class="section-head"><span class="tag">02</span><h2>Formación académica</h2></div>
+    <div class="log">
+
+      <div class="commit">
+        <div class="commit-meta">EN CURSO · VIRTUAL</div>
+        <div class="commit-title">Ingeniería de Sistemas — séptimo semestre</div>
+        <div class="commit-org">Universidad Nacional Abierta y a Distancia (UNAD)</div>
+        <div class="commit-desc">
+          <ul>
+            <li>Diseño y modelado de bases de datos con MongoDB y Oracle APEX.</li>
+            <li>Análisis de requerimientos, modelado de sistemas y arquitectura de software.</li>
+            <li>Estructuras de datos, algoritmos y programación orientada a objetos.</li>
+            <li>Redes de computadores, sistemas operativos y seguridad informática.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="commit">
+        <div class="commit-meta">EN FINALIZACIÓN · 2026</div>
+        <div class="commit-title">Tecnóloga en Análisis y Desarrollo de Software</div>
+        <div class="commit-org">Servicio Nacional de Aprendizaje (SENA)</div>
+        <div class="commit-desc">
+          <ul>
+            <li>Desarrollo de aplicaciones web con Java, Spring Boot, HTML, CSS y JavaScript.</li>
+            <li>Bases de datos relacionales con MySQL y PostgreSQL.</li>
+            <li>Desarrollo y consumo de APIs REST; control de versiones con Git y GitHub.</li>
+            <li>Despliegue de aplicaciones web utilizando Render.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="commit">
+        <div class="commit-meta">2022 · DUITAMA</div>
+        <div class="commit-title">Bachiller Académico — Profundización en Matemáticas</div>
+        <div class="commit-org">Colegio Guillermo León Valencia</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="section-head"><span class="tag">03</span><h2>Experiencia laboral</h2></div>
+    <div class="log">
+      <div class="commit">
+        <div class="commit-meta">VENDEDORA</div>
+        <div class="commit-title">Districarnes La U</div>
+        <div class="commit-org">Manejo de caja, venta y atención al cliente.</div>
+      </div>
+      <div class="commit">
+        <div class="commit-meta">VENDEDORA</div>
+        <div class="commit-title">Merengones San Diego</div>
+        <div class="commit-org">Manejo de caja, venta y atención al cliente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="section-head"><span class="tag">04</span><h2>Proyectos académicos destacados</h2></div>
+    <div class="projects">
+
+      <div class="project-card">
+        <h3>TechAccess</h3>
+        <p>Sistema de control de acceso de personal, vehículos y dispositivos mediante códigos de barras, con integración de lector de códigos para validar el ingreso.</p>
+        <ul>
+          <li>Documentación técnica: historias de usuario, casos de uso, UML, MER.</li>
+          <li>Documentación de API con Swagger/OpenAPI.</li>
+        </ul>
+        <div class="stack">
+          <span>NestJS</span><span>TypeScript</span><span>Angular</span><span>PostgreSQL</span><span>Docker</span><span>TypeORM</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>GetBack</h3>
+        <p>Sistema para la gestión de pedidos y administración de restaurantes, con impresora térmica integrada para comandas automáticas hacia cocina.</p>
+        <ul>
+          <li>Levantamiento de requerimientos, UML, MER.</li>
+          <li>Manual de usuario y manual técnico.</li>
+        </ul>
+        <div class="stack">
+          <span>Java</span><span>Spring Boot</span><span>HTML/CSS</span><span>JavaScript</span><span>MySQL</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="reconocimientos">
+  <div class="wrap">
+    <div class="section-head"><span class="tag">05</span><h2>Reconocimientos y certificaciones</h2></div>
+    <div class="award">
+      <div class="medal">🏅</div>
+      <div class="txt">
+        <strong>WorldSkills Boyacá 2025 — Reconocimiento regional</strong>
+        <span>Otorgado por el Centro Industrial de Mantenimiento y Manufactura (SENA), julio de 2025, por altas habilidades en Análisis y Desarrollo de Software.</span>
+      </div>
+    </div>
+    <div class="badge-row" style="margin-top:20px;">
+      <span class="badge">Certificado de competencia laboral — Operación de herramientas informáticas (nivel avanzado), SENA 2024</span>
+    </div>
+    <div class="badge-row" style="margin-top:10px;">
+      <span class="badge">Fortalecimiento de la gestión humana — habilidades blandas (48 h), SENA 2025</span>
+    </div>
+    <div class="badge-row" style="margin-top:10px;">
+      <span class="badge">Gestión de la estrategia de competiciones en la formación profesional integral (100 h), SENA 2025</span>
+    </div>
+  </div>
+</section>
+
+<section id="referencias">
+  <div class="wrap">
+    <div class="section-head"><span class="tag">06</span><h2>Referencias</h2></div>
+    <div class="refs">
+      <div class="ref-card">
+        <span class="rel">Referencia personal</span>
+        <h4>Carlos Humberto Duarte</h4>
+        <span>Licenciado en Mecánica Industrial — Administrador, TopDrilling Company</span>
+      </div>
+      <div class="ref-card">
+        <span class="rel">Referencia familiar</span>
+        <h4>Angie Tatiana Acevedo Moreno</h4>
+        <span>Técnica, Bachiller</span>
+      </div>
+      <div class="ref-card">
+        <span class="rel">Referencia familiar</span>
+        <h4>Jenny Viviana Acevedo Moreno</h4>
+        <span>Bachiller</span>
+      </div>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:14px; font-family:var(--mono);">
+      * Datos de contacto de referencias disponibles a solicitud del reclutador.
+    </p>
+  </div>
+</section>
+
+<footer>
+  Ana María Acevedo Moreno · <a href="mailto:ana.acevedo2004@gmail.com">ana.acevedo2004@gmail.com</a> · Duitama, Boyacá
+</footer>
+
+</body>
+</html>
